@@ -1,5 +1,5 @@
 /* SB Company Office — network-first service worker (keeps the snapshot fresh) */
-const CACHE = 'sb-office-v1';
+const CACHE = 'sb-office-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

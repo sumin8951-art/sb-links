@@ -349,8 +349,33 @@
     html{scroll-behavior:auto !important}
   }
 </style>
-<noscript><style>.panel{display:block !important}.is-hidden{display:block !important}</style></noscript>
+<style>
+  /* ── org (8인 체제) ───────────────────── */
+  .org{display:grid;grid-template-columns:1fr;gap:9px}
+  .tm{border:1px solid var(--line);background:#FDFBF6;border-radius:14px;padding:12px 13px}
+  .tm-h{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+  .tm-badge{font-size:10px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:7px;background:#F5EBDC;color:#9B7F63}
+  .tm-badge.pink{background:var(--pink-soft);color:var(--pink-ink)}
+  .tm-badge.sage{background:#EDF5EE;color:#4F7F5C}
+  .tm-badge.indigo{background:#EEF2FA;color:var(--indigo)}
+  .tm-n{font-size:11px;font-weight:700;color:var(--ink-4)}
+  .pp{display:flex;align-items:baseline;gap:9px;padding:5px 0;font-size:12px}
+  .pp + .pp{border-top:1px dashed #F1E8DA}
+  .pp:first-of-type{padding-top:1px}
+  .pn{flex:0 0 70px;font-weight:800}
+  .pr{color:var(--ink-3);font-weight:500;line-height:1.45}
+
+  /* ── stat tiles ───────────────────────── */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .st{border:1px solid var(--line);background:#FDFBF6;border-radius:12px;padding:10px 12px}
+  .st b{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .st span{display:block;font-size:10.5px;color:var(--ink-3);font-weight:600;margin-top:1px;line-height:1.4}
+  .st.hl{background:linear-gradient(180deg,#FDF7F9 0%,#FBEFF3 100%);border-color:#F7D2DE}
+  .st.hl b{color:var(--pink-ink)}
+  @media (min-width:560px){ .org{grid-template-columns:1fr 1fr} }
+</style>
 </head>
+
 <body>
 <div class="wrap">
 
@@ -359,10 +384,10 @@
       <div class="badge" aria-hidden="true">SB</div>
       <div>
         <h1>SB Company Office</h1>
-        <p>수민 대표님 · 5개 파트 가동 중</p>
+        <p>수민 대표님 · 8인 체제 · 5개 파트 가동 중</p>
       </div>
     </div>
-    <div class="snap"><i aria-hidden="true"></i>SNAPSHOT · 2026.11.30</div>
+    <div class="snap"><i aria-hidden="true"></i>SNAPSHOT · 2026.12.12</div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="파트 탭">
@@ -379,12 +404,12 @@
     <!-- ═══ HERO (오피스) ═══ -->
     <section class="card hero" id="hero" aria-labelledby="heroTitle">
       <div class="eyebrow">— WORKSPACE</div>
-      <h2 id="heroTitle">대표님, 오늘 챙길 <span class="nw">5개</span> 파트가 준비돼 있어요</h2>
+      <h2 id="heroTitle">대표님, 오늘 챙길 <span class="nw">5개</span> 파트와 <span class="nw">8인</span> 체제가 준비돼 있어요</h2>
       <p>지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
       <div class="hbs">
-        <span class="hb"><i></i>가동 5파트</span>
-        <span class="hb pink"><i></i>오늘 20:00 처세 7화</span>
-        <span class="hb amber"><i></i>이벤트 발표 3건</span>
+        <span class="hb"><i></i>가동 5파트 · 8인 체제</span>
+        <span class="hb pink"><i></i>오늘 20:00 수봉 14탄 · 멘탈 7편</span>
+        <span class="hb amber"><i></i>큐 팀 첫 오더 18:00</span>
       </div>
     </section>
 
@@ -433,7 +458,7 @@
         <div class="ico" id="sumIco" aria-hidden="true">👩‍💼</div>
         <div class="txt">
           <div class="nm" id="sumName">쟈부장실 · 오늘 할 일</div>
-          <div class="ds" id="sumDesc">오늘 5개 일정 · 20:00 처세 7화 《험담동조》 동시 공개</div>
+          <div class="ds" id="sumDesc">오늘 6개 일정 · 20:00 수봉 14탄 & 멘탈 7편 공개</div>
         </div>
         <button class="go" id="sumGo" type="button">상세 열기 →</button>
       </div>
@@ -444,34 +469,42 @@
       <div class="card sec">
         <div class="sec-h">
           <h3>오늘의 타임라인</h3>
-          <span class="meta">2026.11.30 (월)</span>
+          <span class="meta">2026.12.12 (토)</span>
         </div>
         <ol class="tl">
           <li>
-            <div class="t">09:10</div>
+            <div class="t">10:00</div>
             <div class="b">
-              <div class="tt">주간 업무 및 성과 보고</div>
+              <div class="tt">서산시 이벤트 당첨 명단 재확인</div>
+              <div class="mm">SNS 채널 만족도 설문 · 12-11 미게시로 재확인</div>
             </div>
           </li>
           <li>
-            <div class="t">15:00</div>
+            <div class="t">18:00</div>
             <div class="b">
-              <div class="tt">알짜 이벤트 당첨 확인</div>
-              <div class="mm">교육부 · KERIS · 서울시 발표 3건</div>
+              <div class="tt">에대리 · 큐 팀 첫 오더</div>
+              <div class="mm">큐사원 · 스타큐 사원 합류 첫 오더 & 일일 1줄 보고</div>
             </div>
           </li>
           <li>
-            <div class="t">18:50</div>
+            <div class="t">19:50</div>
             <div class="b">
-              <div class="tt">이클립스 전장 10분 전 알림</div>
-              <div class="mm">월 · 수 · 금 19:00 시작</div>
+              <div class="tt">도깨비의세계 문파 전투 10분 전 알림</div>
+              <div class="mm">토 20:00 시작</div>
             </div>
           </li>
           <li class="key">
             <div class="t">20:00</div>
             <div class="b">
-              <div class="tt">처세 7화 《험담동조》 동시 공개</div>
-              <div class="mm">유튜브 · 인스타 릴스 · 블로그 <span class="mini-chip">20:05 첫 댓글</span></div>
+              <div class="tt">수봉 14탄 & 멘탈 7편 동시 공개</div>
+              <div class="mm">수봉TV 유튜브 · 멘탈 유튜브+틱톡 <span class="mini-chip">20:05 고정 댓글</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="t">20:05</div>
+            <div class="b">
+              <div class="tt">수봉 14탄 · 멘탈 7편 고정 댓글·링크 확인</div>
+              <div class="mm">파트너스 링크 · 공정위 문구 · AI 표기 OFF 점검</div>
             </div>
           </li>
           <li>
@@ -486,33 +519,62 @@
 
       <div class="card sec">
         <div class="sec-h">
+          <h3>조직 편제</h3>
+          <span class="meta">8인 체제 · 4팀</span>
+        </div>
+        <div class="org">
+          <div class="tm">
+            <div class="tm-h"><span class="tm-badge pink">피2</span><span class="tm-n">총괄·수익화</span></div>
+            <div class="pp"><span class="pn">쟈부장</span><span class="pr">총괄 · 3차 검수 · 발행</span></div>
+            <div class="pp"><span class="pn">에대리</span><span class="pr">멘탈 · 크몽 PDF · 수익화 제작/실행</span></div>
+          </div>
+          <div class="tm">
+            <div class="tm-h"><span class="tm-badge indigo">뮤2</span><span class="tm-n">검수·감시</span></div>
+            <div class="pp"><span class="pn">뮤팀장</span><span class="pr">최종 판정</span></div>
+            <div class="pp"><span class="pn">뮤지사원</span><span class="pr">노션 30분 감시 · 사전 정량 컷 검증</span></div>
+          </div>
+          <div class="tm">
+            <div class="tm-h"><span class="tm-badge sage">팅2</span><span class="tm-n">제작</span></div>
+            <div class="pp"><span class="pn">팅사원</span><span class="pr">수봉TV 제작</span></div>
+            <div class="pp"><span class="pn">탱사원</span><span class="pr">처세의 정석 제작</span></div>
+          </div>
+          <div class="tm">
+            <div class="tm-h"><span class="tm-badge">큐2</span><span class="tm-n">신규 편제 · 주제 발굴</span></div>
+            <div class="pp"><span class="pn">큐사원</span><span class="pr">큐 팀 리드 · 주제 발굴 · 중복 대조표</span></div>
+            <div class="pp"><span class="pn">스타큐 사원</span><span class="pr">큐 팀 서포트 · 키워드·상품·경쟁작 조사</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card sec">
+        <div class="sec-h">
           <h3>5개 파트 현황</h3>
           <span class="meta">가동 중</span>
         </div>
         <div class="grid5">
           <button class="mini" type="button" data-go="subong">
             <span class="mi" aria-hidden="true">🕹️</span>
-            <span class="mt"><b>수봉TV</b><span>9탄 4채널 완료 · 10탄 예약</span></span>
+            <span class="mt"><b>수봉TV</b><span>13탄 완결 · 14탄 v7 오늘 20:00</span></span>
             <span class="arw" aria-hidden="true">→</span>
           </button>
           <button class="mini" type="button" data-go="cheose">
             <span class="mi" aria-hidden="true">💼</span>
-            <span class="mt"><b>처세의 정석</b><span>7화 오늘 20:00 · 8화 예약</span></span>
+            <span class="mt"><b>처세의 정석</b><span>12화 완결 · 13~15화 예약</span></span>
             <span class="arw" aria-hidden="true">→</span>
           </button>
           <button class="mini" type="button" data-go="mental">
             <span class="mi" aria-hidden="true">🐪</span>
-            <span class="mt"><b>멘탈 오아시스</b><span>주말안 검수 · 편성 준비</span></span>
+            <span class="mt"><b>멘탈 오아시스</b><span>6편 343회 · 7편 오늘 20:00</span></span>
             <span class="arw" aria-hidden="true">→</span>
           </button>
           <button class="mini" type="button" data-go="blog">
             <span class="mi" aria-hidden="true">📝</span>
-            <span class="mt"><b>블로그·수익화</b><span>아카이브 수 · 쿠팡 파트너스</span></span>
+            <span class="mt"><b>블로그·수익화</b><span>공개 26편 · TOTAL 405</span></span>
             <span class="arw" aria-hidden="true">→</span>
           </button>
           <button class="mini" type="button" data-go="event">
             <span class="mi" aria-hidden="true">🎁</span>
-            <span class="mt"><b>이벤트·게임</b><span>오늘 15:00 발표 · 알림 4종</span></span>
+            <span class="mt"><b>이벤트·게임</b><span>55건 응모 · 알림 4종</span></span>
             <span class="arw" aria-hidden="true">→</span>
           </button>
         </div>
@@ -525,65 +587,54 @@
         <span class="pi" aria-hidden="true">🕹️</span>
         <div>
           <h2>수봉TV</h2>
-          <p>9탄까지 4채널 발행 완료 · 10탄은 12-01(화) 20:00 예약</p>
+          <p>13탄까지 전 채널 완결 · 14탄 v7은 오늘 20:00 유튜브 예약 완료</p>
         </div>
       </div>
 
       <div class="card sec">
         <div class="ep">
           <div class="ep-h">
-            <span class="ep-no">EP.08</span>
-            <span class="ep-t">《스노우 브라더스 1》</span>
-            <span class="st done">블로그 발행 완료</span>
+            <span class="ep-no">EP.13</span>
+            <span class="ep-t">《AVENGING SPIRIT》</span>
+            <span class="st done">전 채널 완결</span>
           </div>
           <div class="plat">
-            <span class="p-nm">블로그</span>
-            <button class="id" type="button" data-copy="224497416547" title="클릭해서 복사">224497416547</button>
-            <span class="p-v">발행 완료</span>
+            <span class="p-nm">상태</span>
+            <span class="p-v">유튜브 · 네이버 클립 · 인스타 릴스 · 블로그 발행 완료</span>
           </div>
         </div>
 
         <div class="ep">
           <div class="ep-h">
-            <span class="ep-no">EP.09</span>
-            <span class="ep-t">《수왕기》</span>
-            <span class="st done">전 채널 발행 완료</span>
+            <span class="ep-no">EP.14</span>
+            <span class="ep-t">《Bubble Bobble》 v7</span>
+            <span class="st live">오늘 20:00 공개</span>
           </div>
+          <p class="ep-sub">v7 최종본으로 유튜브 예약을 마쳤고, 20:05 고정 댓글·링크 확인까지 걸어 뒀어요.</p>
           <div class="plat">
             <span class="p-nm">유튜브</span>
-            <button class="id" type="button" data-copy="FzbC6HoP9f0" title="클릭해서 복사">FzbC6HoP9f0</button>
-            <span class="p-v">1.9천 회 · 조회율 120.6%</span>
+            <button class="id" type="button" data-copy="hjeJumXWUuQ" title="클릭해서 복사">hjeJumXWUuQ</button>
+            <span class="p-v">2026-12-12(토) 20:00 예약</span>
           </div>
           <div class="plat">
-            <span class="p-nm">네이버 클립</span>
-            <button class="id" type="button" data-copy="50BPhyST" title="클릭해서 복사">50BPhyST</button>
-            <span class="p-v">발행 완료</span>
-          </div>
-          <div class="plat">
-            <span class="p-nm">인스타 릴스</span>
-            <span class="p-v">2.2만+ 회</span>
-          </div>
-          <div class="plat">
-            <span class="p-nm">블로그</span>
-            <button class="id" type="button" data-copy="224497423950" title="클릭해서 복사">224497423950</button>
-            <span class="p-v">발행 완료</span>
+            <span class="p-nm">20:05</span>
+            <span class="p-v">고정 댓글 · 파트너스 링크 · 공정위 문구 확인</span>
           </div>
         </div>
 
         <div class="ep">
           <div class="ep-h">
-            <span class="ep-no">EP.10</span>
-            <span class="ep-t">《원탁의 기사》 v7</span>
-            <span class="st ready">예약 완료</span>
+            <span class="ep-no">EP.15</span>
+            <span class="ep-t">《골든액스》</span>
+            <span class="st wait">후보 검토 중</span>
           </div>
           <div class="plat">
-            <span class="p-nm">유튜브</span>
-            <span class="p-v">2026-12-01(화) 20:00</span>
-            <button class="id" type="button" data-copy="clZsAotuGCI" title="클릭해서 복사">clZsAotuGCI</button>
+            <span class="p-nm">소스</span>
+            <span class="p-v">드라이브 원본 8종 36건 보유</span>
           </div>
           <div class="plat">
-            <span class="p-nm">대기</span>
-            <span class="p-w">네이버 클립 · 블로그 · 첫 댓글 스케줄</span>
+            <span class="p-nm">다음</span>
+            <span class="p-w">주제·소스 확정 후 팅사원 제작 착수</span>
           </div>
         </div>
       </div>
@@ -595,48 +646,70 @@
         <span class="pi" aria-hidden="true">💼</span>
         <div>
           <h2>처세의 정석</h2>
-          <p>7화 오늘 20:00 동시 공개 · 8화는 12-02(수) 20:00 예약</p>
+          <p>12화까지 전 채널 완결 · 13·14·15화 예약 완료 · 16화 v2 제작 중</p>
         </div>
       </div>
 
       <div class="card sec">
         <div class="ep">
           <div class="ep-h">
-            <span class="ep-no">EP.07</span>
-            <span class="ep-t">《험담동조》</span>
-            <span class="st live">오늘 20:00 공개</span>
-          </div>
-          <p class="ep-sub">카드뉴스 선공개까지 마쳤고, 오늘 20:00에 세 채널이 함께 열려요.</p>
-          <div class="plat">
-            <span class="p-nm">인스타 카드뉴스</span>
-            <button class="id" type="button" data-copy="DgUryu_H6u0" title="클릭해서 복사">DgUryu_H6u0</button>
-            <span class="p-v">선공개 완료</span>
+            <span class="ep-no">EP.13</span>
+            <span class="ep-t">「연차 사유」</span>
+            <span class="st ready">예약 완료</span>
           </div>
           <div class="plat">
             <span class="p-nm">유튜브</span>
-            <button class="id" type="button" data-copy="vQcasbc_yB4" title="클릭해서 복사">vQcasbc_yB4</button>
-            <span class="p-v">11-30 20:00 공개 예정</span>
+            <span class="p-v">2026-12-14(월) 20:00</span>
+            <button class="id" type="button" data-copy="KRaxnIClkcw" title="클릭해서 복사">KRaxnIClkcw</button>
           </div>
           <div class="plat">
-            <span class="p-nm">동시 공개</span>
-            <span class="p-v">유튜브 · 인스타 릴스 · 블로그</span>
+            <span class="p-nm">대기</span>
+            <span class="p-w">카드뉴스 12-13 20:00 선공개 · 릴스·블로그 12-14</span>
           </div>
         </div>
 
         <div class="ep">
           <div class="ep-h">
-            <span class="ep-no">EP.08</span>
-            <span class="ep-t">《회식》 v11</span>
+            <span class="ep-no">EP.14</span>
+            <span class="ep-t">「조용한 사무실 키보드 소음」</span>
             <span class="st ready">예약 완료</span>
           </div>
           <div class="plat">
             <span class="p-nm">유튜브</span>
-            <span class="p-v">2026-12-02(수) 20:00</span>
-            <button class="id" type="button" data-copy="qvg5EQOhm_8" title="클릭해서 복사">qvg5EQOhm_8</button>
+            <span class="p-v">2026-12-16(수) 20:00</span>
           </div>
           <div class="plat">
             <span class="p-nm">대기</span>
-            <span class="p-w">릴스 · 블로그 · 첫 댓글 스케줄</span>
+            <span class="p-w">카드뉴스 12-15 20:00 · 릴스·블로그 12-16</span>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-h">
+            <span class="ep-no">EP.15</span>
+            <span class="ep-t">「전화 긴장」</span>
+            <span class="st ready">예약 완료</span>
+          </div>
+          <div class="plat">
+            <span class="p-nm">유튜브</span>
+            <span class="p-v">2026-12-18(금) 20:00</span>
+            <button class="id" type="button" data-copy="BmcOLvczeZ8" title="클릭해서 복사">BmcOLvczeZ8</button>
+          </div>
+          <div class="plat">
+            <span class="p-nm">대기</span>
+            <span class="p-w">카드뉴스 12-17 20:00 · 릴스·블로그 12-18</span>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-h">
+            <span class="ep-no">EP.16</span>
+            <span class="ep-t">「연말 평가서」</span>
+            <span class="st wait">v2 제작 중</span>
+          </div>
+          <div class="plat">
+            <span class="p-nm">제작</span>
+            <span class="p-v">탱사원 v2 렌더·검수 진행</span>
           </div>
         </div>
       </div>
@@ -648,31 +721,62 @@
         <span class="pi" aria-hidden="true">🐪</span>
         <div>
           <h2>멘탈 오아시스</h2>
-          <p>주말안 검수·조율 중 · 화 · 목 · 토 20:00 편성 재가동 준비</p>
+          <p>6편 343회+ · 7편은 오늘 20:00 유튜브·틱톡 공개 예정</p>
         </div>
       </div>
 
       <div class="card sec">
         <div class="ep">
           <div class="ep-h">
-            <span class="ep-no">주말안</span>
-            <span class="ep-t">「K-집콕」</span>
-            <span class="st wait">검수·조율 중</span>
+            <span class="ep-no">EP.07</span>
+            <span class="ep-t">7편</span>
+            <span class="st live">오늘 20:00 공개</span>
+          </div>
+          <p class="ep-sub">유튜브 예약을 마쳤고 틱톡은 20:00 공개, 20:05 고정 댓글까지 확인해요.</p>
+          <div class="plat">
+            <span class="p-nm">유튜브</span>
+            <button class="id" type="button" data-copy="1vDhTtcc4w8" title="클릭해서 복사">1vDhTtcc4w8</button>
+            <span class="p-v">12-12(토) 20:00</span>
           </div>
           <div class="plat">
-            <span class="p-nm">영상</span>
-            <span class="p-v">v2 검수 중</span>
+            <span class="p-nm">틱톡</span>
+            <span class="p-v">12-12(토) 20:00 공개</span>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-h">
+            <span class="ep-no">EP.06</span>
+            <span class="ep-t">6편</span>
+            <span class="st done">공개 완료</span>
           </div>
           <div class="plat">
-            <span class="p-nm">2D 버전</span>
-            <span class="p-v">v1 조율 중</span>
+            <span class="p-nm">유튜브</span>
+            <button class="id" type="button" data-copy="SA07Q3egUJ4" title="클릭해서 복사">SA07Q3egUJ4</button>
+            <span class="p-v">343회 (12-11 기준)</span>
+          </div>
+          <div class="plat">
+            <span class="p-nm">고정 댓글</span>
+            <span class="p-v">질문형 · 파트너스 링크 없음</span>
+          </div>
+        </div>
+
+        <div class="ep">
+          <div class="ep-h">
+            <span class="ep-no">LONG</span>
+            <span class="ep-t">「비오는 한옥 처마」</span>
+            <span class="st wait">다음 주 착수</span>
+          </div>
+          <div class="plat">
+            <span class="p-nm">방향</span>
+            <span class="p-v">롱폼 1편 · 현실적 힐링 2D v2</span>
           </div>
         </div>
       </div>
 
       <div class="card sec">
         <div class="sec-h">
-          <h3>재가동 편성</h3>
+          <h3>편성</h3>
           <span class="meta">화 · 목 · 토 20:00</span>
         </div>
         <div class="week" aria-label="편성 요일">
@@ -686,7 +790,7 @@
         </div>
         <div class="plat" style="border-top:0;padding-top:11px">
           <span class="p-nm">현재</span>
-          <span class="p-w">검수 마치는 대로 편성 재가동</span>
+          <span class="p-v">7편 오늘 20:00 · 롱폼은 다음 주 시험</span>
         </div>
       </div>
     </section>
@@ -697,7 +801,7 @@
         <span class="pi" aria-hidden="true">📝</span>
         <div>
           <h2>블로그·수익화</h2>
-          <p>아카이브 수 운영 중 · 수봉 8·9탄 발행 완료</p>
+          <p>『아카이브 수』 공개 26편 · 12-11 순수 정보글 3호 발행 · 큐 팀 18:00 첫 오더</p>
         </div>
       </div>
 
@@ -713,15 +817,13 @@
             <button class="id" type="button" data-copy="sumin6583" title="클릭해서 복사">sumin6583</button>
             <span class="p-v">네이버 블로그</span>
           </div>
-          <div class="plat">
-            <span class="p-nm">수봉 8탄</span>
-            <button class="id" type="button" data-copy="224497416547" title="클릭해서 복사">224497416547</button>
-            <span class="p-v">발행 완료</span>
+          <div class="stats" style="margin-top:10px">
+            <div class="st hl"><b>26편</b><span>공개 글</span></div>
+            <div class="st"><b>405</b><span>TOTAL 조회 (12-11 23:20)</span></div>
           </div>
-          <div class="plat">
-            <span class="p-nm">수봉 9탄</span>
-            <button class="id" type="button" data-copy="224497423950" title="클릭해서 복사">224497423950</button>
-            <span class="p-v">발행 완료</span>
+          <div class="plat" style="margin-top:8px">
+            <span class="p-nm">12-11</span>
+            <span class="p-v">순수 정보글 3호 발행 · 상위 5편 제목·태그 리뉴얼 완료</span>
           </div>
         </div>
       </div>
@@ -737,6 +839,25 @@
             <button class="id" type="button" data-copy="AF4079166" title="클릭해서 복사">AF4079166</button>
             <span class="p-v">제휴 링크 운영</span>
           </div>
+          <div class="stats" style="margin-top:10px">
+            <div class="st"><b>19</b><span>누적 클릭</span></div>
+            <div class="st"><b>0원</b><span>수익 · 목표 월 100만</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card sec">
+        <div class="sec-h">
+          <h3>진행 중</h3>
+          <span class="meta">에대리 · 큐 팀</span>
+        </div>
+        <div class="plat">
+          <span class="p-nm">크몽 PDF</span>
+          <span class="p-v">에대리 제작 중</span>
+        </div>
+        <div class="plat">
+          <span class="p-nm">큐 팀</span>
+          <span class="p-v">12-12 18:00 첫 오더 · 주제 발굴 착수</span>
         </div>
       </div>
     </section>
@@ -747,37 +868,26 @@
         <span class="pi" aria-hidden="true">🎁</span>
         <div>
           <h2>이벤트·게임</h2>
-          <p>오늘 15:00 발표 3건 확인 · 게임 알림 4종 가동</p>
+          <p>무계정 이벤트 53개 기관 55건 응모 완료 · 게임 알림 4종 가동</p>
         </div>
       </div>
 
       <div class="card sec">
         <div class="sec-h">
-          <h3>당첨 발표 일정</h3>
-          <span class="meta">오늘 1건 · 대기 3건</span>
+          <h3>당첨·발표 확인</h3>
+          <span class="meta">오늘 1건</span>
         </div>
         <ul class="evs">
           <li class="today">
-            <div class="ev-d"><b>11.30</b><span>월 · 15:00</span></div>
-            <div class="ev-n">교육부 · KERIS · 서울시</div>
-            <span class="st live">오늘 확인</span>
-          </li>
-          <li>
-            <div class="ev-d"><b>12.01</b><span>화</span></div>
-            <div class="ev-n">농식품정보누리</div>
-            <span class="st wait">D-1</span>
-          </li>
-          <li>
-            <div class="ev-d"><b>12.04</b><span>금</span></div>
-            <div class="ev-n">국립중앙도서관</div>
-            <span class="st wait">D-4</span>
-          </li>
-          <li>
-            <div class="ev-d"><b>12.07</b><span>월</span></div>
-            <div class="ev-n">서울광역청소년센터 · 산림청</div>
-            <span class="st wait">D-7</span>
+            <div class="ev-d"><b>12.12</b><span>토 · 10:00</span></div>
+            <div class="ev-n">서산시 SNS 채널 만족도 설문</div>
+            <span class="st live">오늘 재확인</span>
           </li>
         </ul>
+        <div class="plat" style="border-top:0;padding-top:9px">
+          <span class="p-nm">누적</span>
+          <span class="p-v">53개 기관 · 55건 응모 완료</span>
+        </div>
       </div>
 
       <div class="card sec">
@@ -797,8 +907,8 @@
   </main>
 
   <footer class="ft">
-    <b>SB Company Office</b> · 2026-11-30 01:30 KST 스냅샷 · 쟈부장<br>
-    표시된 수치와 링크 ID는 2026-11-30 01:30 기준 실측값입니다.
+    <b>SB Company Office</b> · 2026-12-12 00:30 KST 스냅샷 · 쟈부장<br>
+    표시된 수치와 링크 ID는 2026-12-12 00:30 기준 실측값입니다.
   </footer>
 </div>
 
@@ -809,12 +919,12 @@
   "use strict";
 
   var ROOMS = {
-    jiaboo: {ico:"👩‍💼", name:"쟈부장실 · 오늘 할 일", desc:"오늘 5개 일정 · 20:00 처세 7화 《험담동조》 동시 공개", tab:"office"},
-    subong: {ico:"🕹️", name:"수봉TV", desc:"10탄 《원탁의 기사》 v7 → 12-01 20:00 예약 · 9탄 4채널 완료", tab:"subong"},
-    cheose: {ico:"💼", name:"처세의 정석", desc:"7화 《험담동조》 오늘 20:00 공개 · 8화 《회식》 12-02 예약", tab:"cheose"},
-    mental: {ico:"🐪", name:"멘탈 오아시스", desc:"「K-집콕」 v2 / 2D v1 검수 중 · 화·목·토 20:00 편성", tab:"mental"},
-    blog:   {ico:"📝", name:"블로그·수익화", desc:"『아카이브 수』 운영 · 쿠팡 파트너스 AF4079166", tab:"blog"},
-    event:  {ico:"🎁", name:"이벤트·게임", desc:"오늘 15:00 발표 3건 확인 · 게임 알림 4종", tab:"event"}
+    jiaboo: {ico:"👩‍💼", name:"쟈부장실 · 오늘 할 일", desc:"오늘 6개 일정 · 20:00 수봉 14탄 & 멘탈 7편 공개", tab:"office"},
+    subong: {ico:"🕹️", name:"수봉TV", desc:"13탄 완결 · 14탄 《Bubble Bobble》 v7 오늘 20:00 · 15탄 후보 검토", tab:"subong"},
+    cheose: {ico:"💼", name:"처세의 정석", desc:"12화 완결 · 13화 12-14 · 14화 12-16 · 15화 12-18 예약", tab:"cheose"},
+    mental: {ico:"🐪", name:"멘탈 오아시스", desc:"6편 343회 · 7편 오늘 20:00 · 롱폼 다음 주 착수", tab:"mental"},
+    blog:   {ico:"📝", name:"블로그·수익화", desc:"공개 26편 TOTAL 405 · 쿠팡 클릭 19 · 큐 팀 18:00", tab:"blog"},
+    event:  {ico:"🎁", name:"이벤트·게임", desc:"55건 응모 · 10:00 서산시 재확인 · 게임 알림 4종", tab:"event"}
   };
   var BY_TAB = {office:"jiaboo", subong:"subong", cheose:"cheose", mental:"mental", blog:"blog", event:"event"};
 
