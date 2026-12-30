@@ -83,7 +83,7 @@
     box-shadow:0 6px 20px rgba(43,43,48,.06);
   }
   .card .pic{position:relative;display:block;background:#fff}
-  .card .pic img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+  .card .pic img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
   .card .num{
     position:absolute;left:12px;top:12px;
     background:var(--coral);color:#fff;font-weight:800;font-size:14px;
@@ -218,13 +218,15 @@
 
   function apply(){
     var raw=q.value.trim();
-    var v=norm(raw).replace(/^0+(?=\d{1,2}$)/,'');
+    var v=norm(raw);
     clearBtn.classList.toggle('on', raw.length>0);
     var shown=0;
     cards.forEach(function(c){
       var num=c.getAttribute('data-num');
+      var forms=[num, num.replace(/^0+/,''), num.replace(/^0/,'')];
       var keys=norm(c.getAttribute('data-keywords'));
-      var hit=!v || num.indexOf(v)===0 || keys.indexOf(v)>-1;
+      var isNum=/^\d+$/.test(v);
+      var hit=!v || forms.indexOf(v)>-1 || num.indexOf(v)===0 || (!isNum && keys.indexOf(v)>-1);
       c.style.display=hit?'':'none';
       if(hit) shown++;
     });
